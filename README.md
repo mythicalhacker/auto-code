@@ -29,12 +29,38 @@ Common options (all defaults in `pipeline.config.json`, CLI wins):
 | `--resume` / `--clean` | resume from or reset `.pipeline/` state |
 | `--visible` | launch sessions with visible log tailing |
 
+## Task file format
+
+Tasks live in a markdown file: `## Sprint N:` headers group `### <executor>-<n>: Task <id> — <title>` blocks, each followed by a fenced code block containing the worker's prompt. An optional `## Dependencies` section wires the task graph (tasks with no unmet dependencies run in parallel):
+
+````markdown
+## Dependencies
+1.1:
+1.2: 1.1
+
+## Sprint 1: Foundations
+
+### CC-1: Task 1.1 — Extract config module
+```
+Move all config handling into lib/config.mjs ...
+Verify: node --check lib/config.mjs
+```
+
+### Codex-1: Task 1.2 — Add config tests
+```
+Write tests covering CLI overrides ...
+Verify: node tests/test-config.mjs
+```
+````
+
+`CC` tasks go to Claude Code workers, `Codex` tasks to Codex workers. A `✅ DONE` suffix on a task header skips it.
+
 ## Layout
 
 | Path | Purpose |
 |------|---------|
 | `pipeline.mjs` | Entry point and orchestration loop |
-| `lib/` | Modules: config, checkpointing, steps, runners, PTY/terminal workers, git helpers |
+| `lib/` | Modules: task parser, config, state/checkpointing, steps, runners, PTY/terminal workers, git helpers |
 | `prompts/` | System prompts for planner / critic / fix-generator / verifier roles |
 | `tests/` | Unit and e2e tests (quoting, workers, pipeline) |
 | `.pipeline/` | Run state and logs (generated, not committed) |
