@@ -91,7 +91,7 @@ async function main() {
 
   // resolve() handles both absolute and relative paths correctly
   // If absolute (from run-pipeline.cmd), used as-is
-  // If relative (e.g. docs/CC_TASK_PROMPTS.md), resolved from cwd
+  // If relative (e.g. tasks/my-tasks.md), resolved from cwd
   const taskFilePath = resolve(config.taskFile);
 
   if (!existsSync(taskFilePath)) {
