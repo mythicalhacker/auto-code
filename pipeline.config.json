@@ -1,0 +1,21 @@
+{
+  "projectRoot": "../your-project",
+  "ccPlanners": 3,
+  "codexPlanners": 3,
+  "ccExecutors": 3,
+  "codexExecutors": 3,
+  "maxPlanRounds": 5,
+  "maxExecRetries": 4,
+  "maxStuckRetries": 3,
+  "planThreshold": 8,
+  "pollInterval": 10000,
+  "visible": false,
+  "ccModel": "opus",
+  "codexModel": "gpt-5.3-codex xhigh",
+  "planTimeout": 600000,
+  "critiqueTimeout": 600000,
+  "execTimeout": 900000,
+  "sprintGating": false,
+  "codexReview": true,
+  "workerMode": "pty"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "auto-code",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Autonomous AI-powered development pipeline",
+  "dependencies": {
+    "node-pty": "^1.0.0"
+  }
+}
